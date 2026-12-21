@@ -672,6 +672,140 @@ footer .fshape{width:18px;height:18px}
   margin-top:14px; background:var(--paper); border:2.5px dashed var(--ink);
   border-radius:16px; padding:12px 14px; font-size:15px; text-align:left;
 }
+/* ===== ADAPTÉ TÉLÉPHONE (portrait iPhone d'abord) ===== */
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+button{touch-action:manipulation; -webkit-user-select:none; user-select:none}
+input{-webkit-user-select:text; user-select:text}
+.tile,.game-card,.popup,.quiz-btn,.calc-btn,.ear-btn{overflow-wrap:break-word}
+@media(max-width:640px){
+  body{min-height:100svh; min-height:100dvh}
+  .wrap{
+    padding-top:16px;
+    padding-left:max(14px, env(safe-area-inset-left,0px));
+    padding-right:max(14px, env(safe-area-inset-right,0px));
+    padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .hero{padding:10px 2px 4px}
+  .hero h1{font-size:clamp(50px,14.5vw,64px)}
+  .hero p{font-size:17.5px; line-height:1.4; margin-top:16px}
+  .chips{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; margin-top:16px}
+  .chip{grid-column:span 2; min-height:46px; padding:8px 6px; font-size:14.5px; justify-content:center; text-align:center}
+  .chips .haptic-btn,.chips .sound-btn{
+    grid-column:span 3; min-height:60px; justify-content:center;
+    padding:9px 8px; font-size:15px; line-height:1.2; text-align:center;
+  }
+  .random-btn{width:calc(100% - 14px); max-width:430px; min-height:66px; font-size:20px; margin:22px auto 24px; animation:btnbounce 1.4s ease-in-out infinite}
+  @keyframes btnbounce{0%,100%{transform:translateY(0) rotate(-.7deg) scale(1)}50%{transform:translateY(-5px) rotate(.7deg) scale(1.02)}}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px}
+  .tile{min-height:176px; min-width:0; padding:17px 14px 15px; border-radius:22px; box-shadow:5px 5px 0 var(--ink)}
+  .tile .ico svg{width:54px; height:54px}
+  .tile h2{font-size:20px; line-height:1.12}
+  .tile p{font-size:15px; line-height:1.38}
+  .tile .rec{top:8px; right:8px; font-size:12.5px; padding:4px 9px}
+  .tile:last-child{grid-column:span 2; min-height:132px; gap:16px}
+  footer{font-size:16px; margin-top:34px; padding-bottom:8px}
+  /* écran de jeu : retour en pleine largeur, Son/Vibrations côte à côte */
+  .game-top{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:11px}
+  .back-btn{grid-column:span 2; min-height:58px; font-size:17px; justify-content:center}
+  .game-top .haptic-btn,.game-top .sound-btn{min-height:60px; justify-content:center; padding:9px 8px; font-size:15px; line-height:1.2; text-align:center}
+  .game-card{margin-top:16px; padding:20px 14px 26px; border-radius:24px; box-shadow:6px 6px 0 var(--ink)}
+  .game-head{margin-bottom:14px}
+  .game-head .ico svg{width:62px; height:62px}
+  .game-head h2{font-size:clamp(32px,9vw,42px)}
+  .game-head p{font-size:17px; line-height:1.4}
+  .scorebar{gap:9px; margin:14px 0}
+  .scorebar .chip{min-height:42px; font-size:15px}
+  .status{font-size:21px; line-height:1.35; min-height:32px}
+  .big-btn{min-height:64px; font-size:19px; padding:14px 26px}
+  .btn-row{gap:11px}
+  .btn-row .big-btn{flex:1 1 150px; min-width:0}
+  .center .big-btn{width:100%; max-width:430px}
+  /* chaque jeu tient dans la largeur, grosses zones de tap */
+  .mem-grid{gap:8px; width:100%}
+  .mem-face{border-radius:14px}
+  .pfc-arena{gap:9px}
+  .pfc-hand svg{width:clamp(72px,21vw,96px); height:clamp(72px,21vw,96px)}
+  .pfc-arena .vs{font-size:23px; padding:6px 12px}
+  .choice-btn{flex:1 1 0; min-width:0; min-height:116px; font-size:16px; padding:12px 4px}
+  .choice-btn svg{width:50px; height:50px}
+  .reflex-zone{min-height:min(54dvh,370px); font-size:27px; padding:22px 16px}
+  .reflex-zone small{font-size:17px; line-height:1.4}
+  .target-arena{height:min(56dvh,390px); min-height:330px}
+  .target{width:74px; height:74px}
+  .wheel-wrap{width:min(320px,82vw); margin-top:22px}
+  .wheel .seg svg{width:31px; height:31px}
+  .num-form{flex-wrap:nowrap; width:100%; max-width:460px; margin-left:auto; margin-right:auto}
+  .num-input{flex:1 1 auto; min-width:0; width:auto; min-height:66px; font-size:28px}
+  .num-form .big-btn{flex:0 1 auto; padding-left:20px; padding-right:20px}
+  .history span{font-size:14.5px; padding:6px 13px}
+  .calc-q{font-size:clamp(46px,14vw,62px)}
+  .calc-choices{gap:11px; width:100%}
+  .calc-btn{min-height:78px; font-size:30px; min-width:0}
+  .quiz-q{font-size:22px}
+  .quiz-choices{gap:11px; width:100%}
+  .quiz-btn{min-height:70px; font-size:19px; padding:14px}
+  .progress-dots i{width:15px; height:15px}
+  .coin{width:min(176px,52vw); height:min(176px,52vw)}
+  .simon-grid{gap:12px; width:100%}
+  .simon-pad{min-height:0; border-radius:24px}
+  .simon-pad svg{width:54px; height:54px}
+  /* âge de tes oreilles */
+  .ear-warning{font-size:16px; padding:15px; gap:12px}
+  .ear-warning .warn-ico svg{width:42px; height:42px}
+  .ear-big{width:128px; height:128px}
+  .ear-big svg{width:86px; height:86px}
+  .ear-ring{width:128px; height:128px}
+  .ear-ladder{gap:8px}
+  .ear-ladder span{font-size:14px; padding:6px 12px}
+  .ear-answers{gap:11px; width:100%}
+  .ear-btn{min-height:86px; font-size:18.5px; line-height:1.25; padding:14px 8px; min-width:0}
+  .ear-result{padding:20px 15px 18px}
+  .ear-result p{font-size:16.5px}
+  .ear-result .ear-explain{font-size:15.5px}
+  /* pop-up bienvenue : jamais coupée, bouton pleine largeur */
+  .overlay{
+    padding-left:max(16px, env(safe-area-inset-left,0px));
+    padding-right:max(16px, env(safe-area-inset-right,0px));
+    padding-top:max(env(safe-area-inset-top,0px),16px);
+    padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .popup{
+    padding:26px 20px 24px; border-radius:26px;
+    max-height:calc(100dvh - 32px - max(env(safe-area-inset-top,0px),0px) - max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    overflow-y:auto; -webkit-overflow-scrolling:touch;
+  }
+  .popup .icons svg{width:54px; height:54px}
+  .popup h2{font-size:clamp(36px,10.5vw,42px)}
+  .popup p{font-size:17.5px}
+  .popup .big-btn{width:100%; min-height:66px; font-size:20px}
+}
+@media(max-width:380px){
+  .grid{gap:11px}
+  .tile{min-height:168px; padding:15px 12px 14px}
+  .tile .ico svg{width:48px; height:48px}
+  .tile h2{font-size:18.5px}
+  .tile p{font-size:14.5px}
+  .tile:last-child{min-height:124px}
+  .game-top .haptic-btn,.game-top .sound-btn{font-size:14px; gap:6px}
+  .chips .haptic-btn,.chips .sound-btn{font-size:14.5px}
+  .choice-btn{min-height:108px; font-size:15px}
+  .choice-btn svg{width:44px; height:44px}
+  .ear-btn{font-size:17.5px}
+  .ear-btn svg{width:26px; height:26px}
+  .num-form .big-btn{padding-left:15px; padding-right:15px; font-size:18px}
+}
+/* téléphone en paysage : on profite de la largeur, rien d'écrasé */
+@media(max-height:500px) and (orientation:landscape){
+  .wrap{padding-top:12px}
+  .hero h1{font-size:52px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tile{min-height:150px}
+  .tile:last-child{grid-column:span 3}
+  .reflex-zone{min-height:250px}
+  .target-arena{height:270px; min-height:270px}
+  .popup{padding-top:18px; padding-bottom:18px}
+  .popup .icons svg{width:42px; height:42px}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.15s !important}
   body::before{animation:none}
@@ -1028,8 +1162,9 @@ GAMES.forEach(function(g, i){
     burst(e.clientX, e.clientY, 24);
     openGame(g.id);
   });
-  /* la case penche en 3D sous le doigt / la souris */
+  /* la case penche en 3D sous la souris (pas pendant un défilement au doigt) */
   b.addEventListener("pointermove", function(e){
+    if(e.pointerType !== "mouse") return;
     var r = b.getBoundingClientRect();
     var x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
     b.style.setProperty("--ry", (x*26)+"deg");
@@ -1315,7 +1450,7 @@ function initTarget(card, g){
     arena.innerHTML = "";
     var t = document.createElement("button");
     t.type = "button"; t.className = "target"; t.setAttribute("aria-label","Cible");
-    t.style.left = rand(10,90) + "%"; t.style.top = rand(12,88) + "%";
+    t.style.left = rand(15,85) + "%"; t.style.top = rand(14,86) + "%";
     var size = rand(52,76); t.style.width = size+"px"; t.style.height = size+"px";
     t.addEventListener("pointerdown", function(e){
       e.stopPropagation();
@@ -1430,7 +1565,7 @@ function initNumber(card, g){
     chip("var(--yellow)","Record","n-best","—") + '</div>' +
     '<p class="status" id="n-status">Je pense à un nombre entre 1 et 100… À toi !</p>' +
     '<form class="num-form" id="n-form">' +
-    '<input class="num-input" id="n-input" type="number" min="1" max="100" inputmode="numeric" placeholder="?" aria-label="Ton nombre">' +
+    '<input class="num-input" id="n-input" type="number" min="1" max="100" inputmode="numeric" enterkeyhint="go" autocomplete="off" placeholder="?" aria-label="Ton nombre">' +
     '<button class="big-btn" type="submit">Deviner !</button></form>' +
     '<div class="history" id="n-history"></div>' +
     '<div class="btn-row"><button class="big-btn" id="n-again" type="button" style="background:var(--green)">Nouveau nombre</button></div>';
