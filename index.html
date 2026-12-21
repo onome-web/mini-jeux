@@ -17,7 +17,7 @@
   --ink:#241d3a; --bg:#e9e2ff; --paper:#fffdf7;
   --yellow:#ffd166; --pink:#ff8fab; --blue:#7bdff2; --green:#95e6a3;
   --violet:#cdb4ff; --orange:#ffb26b; --mint:#8ef0d2; --red:#ffadad;
-  --sky:#a2d2ff; --peach:#ffc8a2; --purple:#6d28d9;
+  --sky:#a2d2ff; --peach:#ffc8a2; --purple:#6d28d9; --rose:#ffc2d1;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -575,6 +575,103 @@ body::before{opacity:.5; animation-duration:8s}
 .popup{animation:popupin .75s cubic-bezier(.18,1.65,.36,1) both, bob 2.8s ease-in-out 1s infinite alternate}
 .popup .icons span{animation:icondance 1.25s ease-in-out infinite alternate}
 footer .fshape{width:18px;height:18px}
+/* âge de tes oreilles */
+[hidden]{display:none !important}
+.tile-text{display:block; position:relative; z-index:1}
+/* 11e case : large bandeau en bas de la grille */
+.tile:last-child{grid-column:span 2; display:flex; align-items:center; gap:18px; min-height:140px}
+.tile:last-child .ico{margin-bottom:0; flex:none}
+@media(min-width:980px){.tile:last-child{grid-column:span 5}}
+.ear-warning{
+  display:flex; gap:14px; align-items:center; text-align:left; position:relative; z-index:1;
+  background:#fff3b0; border:3px dashed var(--ink); border-radius:20px;
+  padding:14px 16px; font-weight:700; line-height:1.45; font-size:15.5px;
+  box-shadow:4px 4px 0 var(--ink); animation:bob 2.8s ease-in-out infinite alternate;
+}
+.ear-warning .warn-ico{flex:none; display:flex}
+.ear-warning .warn-ico svg{width:46px; height:46px; animation:icondance 1.6s ease-in-out infinite alternate}
+.ear-stage{
+  position:relative; z-index:1; display:flex; flex-direction:column; align-items:center;
+  gap:12px; margin:20px 0 4px;
+}
+.ear-ring{
+  position:absolute; top:66px; left:50%; width:132px; height:132px; border-radius:50%;
+  border:4px solid var(--violet); transform:translate(-50%,-50%); opacity:0; pointer-events:none;
+}
+.ear-stage.playing .ear-ring{animation:ringout 1.25s ease-out infinite}
+.ear-stage.playing .ear-ring:nth-child(2){animation-delay:.42s; border-color:var(--pink)}
+.ear-stage.playing .ear-ring:nth-child(3){animation-delay:.84s; border-color:var(--blue)}
+@keyframes ringout{
+  0%{transform:translate(-50%,-50%) scale(.82); opacity:.95}
+  100%{transform:translate(-50%,-50%) scale(1.85); opacity:0}
+}
+.ear-big{
+  width:132px; height:132px; border-radius:50%; background:var(--rose);
+  border:3px solid var(--ink); box-shadow:6px 6px 0 var(--ink);
+  display:flex; align-items:center; justify-content:center; position:relative; z-index:1;
+  animation:bob 2.4s ease-in-out infinite alternate;
+}
+.ear-big svg{width:88px; height:88px}
+.ear-stage.playing .ear-big{animation:earpulse .45s ease-in-out infinite alternate}
+@keyframes earpulse{
+  from{transform:scale(1) rotate(-3deg); box-shadow:6px 6px 0 var(--ink)}
+  to{transform:scale(1.1) rotate(3deg); box-shadow:8px 8px 0 var(--ink),0 0 0 14px rgba(255,194,209,.55)}
+}
+.ear-bars{display:flex; align-items:flex-end; gap:7px; height:38px}
+.ear-bars i{
+  width:13px; border:2.5px solid var(--ink); border-radius:6px; transform-origin:bottom;
+  animation:barbounce 1.5s ease-in-out infinite alternate;
+}
+.ear-bars i:nth-child(1){height:18px; background:var(--blue)}
+.ear-bars i:nth-child(2){height:30px; background:var(--pink); animation-delay:-.3s}
+.ear-bars i:nth-child(3){height:38px; background:var(--yellow); animation-delay:-.6s}
+.ear-bars i:nth-child(4){height:30px; background:var(--green); animation-delay:-.9s}
+.ear-bars i:nth-child(5){height:18px; background:var(--violet); animation-delay:-1.2s}
+@keyframes barbounce{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+.ear-stage.playing .ear-bars i{animation-duration:.34s}
+.ear-ladder{display:flex; flex-wrap:wrap; gap:7px; justify-content:center; margin:14px 0 2px; position:relative; z-index:1}
+.ear-ladder span{
+  background:#efe9ff; border:2.5px solid var(--ink); border-radius:999px;
+  padding:4px 11px; font-weight:900; font-size:13.5px; transition:background .25s, opacity .25s;
+}
+.ear-ladder span.now{background:var(--yellow); animation:btnpulse .8s ease-in-out infinite}
+.ear-ladder span.yes{background:var(--green); animation:matchpop .55s ease}
+.ear-ladder span.no{background:var(--red); opacity:.7; text-decoration:line-through}
+.ear-answers{
+  display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:520px;
+  margin:14px auto 0; position:relative; z-index:1;
+}
+.ear-btn{
+  font:inherit; font-weight:900; font-size:19px; color:var(--ink); cursor:pointer;
+  min-height:74px; border:3px solid var(--ink); border-radius:22px; padding:12px 10px;
+  box-shadow:5px 5px 0 var(--ink); display:flex; align-items:center; justify-content:center; gap:9px;
+  transition:transform .12s, box-shadow .12s, opacity .2s;
+  animation:chippop .5s cubic-bezier(.18,1.8,.36,1) both;
+}
+.ear-btn svg{width:30px; height:30px; flex:none}
+.ear-btn.yes{background:var(--green)}
+.ear-btn.no{background:var(--pink); animation-delay:.08s}
+.ear-btn:not(:disabled){animation:chippop .5s cubic-bezier(.18,1.8,.36,1) both, chipidle 1.9s ease-in-out .7s infinite alternate}
+.ear-btn:active:not(:disabled){transform:translate(3px,3px) scale(.94); box-shadow:1px 1px 0 var(--ink)}
+.ear-btn:disabled{opacity:.42; cursor:default}
+.ear-stop{background:var(--red)}
+.ear-result{
+  position:relative; z-index:1; text-align:center; margin-top:18px;
+  background:linear-gradient(150deg,#f3efff,#ffe3ec); border:3px solid var(--ink);
+  border-radius:24px; box-shadow:6px 6px 0 var(--ink); padding:20px 18px 18px;
+  animation:popupin .65s cubic-bezier(.18,1.65,.36,1) both;
+}
+.ear-result .ear-age{
+  font-family:"Bricolage Grotesque","Archivo",sans-serif; font-weight:800; line-height:1;
+  font-size:clamp(42px,11vw,64px); color:var(--purple); margin:2px 0 6px;
+  animation:statuspop .7s cubic-bezier(.18,1.9,.36,1) both;
+}
+.ear-result h3{font-family:"Bricolage Grotesque","Archivo",sans-serif; font-size:25px; margin:0 0 8px}
+.ear-result p{font-weight:700; line-height:1.5; margin:0 auto; max-width:560px}
+.ear-result .ear-explain{
+  margin-top:14px; background:var(--paper); border:2.5px dashed var(--ink);
+  border-radius:16px; padding:12px 14px; font-size:15px; text-align:left;
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.15s !important}
   body::before{animation:none}
@@ -596,7 +693,7 @@ body{padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(env(safe-area-
       <span data-icon="cards"></span><span data-icon="gamepad"></span><span data-icon="target"></span>
     </div>
     <h2 id="welcome-title"><span class="ltr" style="--i:0">M</span><span class="ltr" style="--i:1">i</span><span class="ltr" style="--i:2">n</span><span class="ltr" style="--i:3">i</span> <span class="ltr purple" style="--i:4">J</span><span class="ltr purple" style="--i:5">e</span><span class="ltr purple" style="--i:6">u</span><span class="ltr purple" style="--i:7">x</span><span class="ltr purple" style="--i:8"> !</span></h2>
-    <p>10 mini-jeux simples à jouer tout de suite : memory, pierre-feuille-ciseaux, réflexes, roue de la chance… À toi de battre tes records !</p>
+    <p>11 mini-jeux simples à jouer tout de suite : memory, pierre-feuille-ciseaux, réflexes, roue de la chance, âge de tes oreilles… À toi de battre tes records !</p>
     <button class="big-btn" id="start-btn" type="button"><span class="btn-ic" data-icon="play"></span>C'est parti !</button>
   </div>
 </div>
@@ -607,7 +704,7 @@ body{padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(env(safe-area-
       <h1 aria-label="Mini Jeux"><span class="ltr" style="--i:0">M</span><span class="ltr" style="--i:1">i</span><span class="ltr" style="--i:2">n</span><span class="ltr" style="--i:3">i</span> <span class="ltr purple" style="--i:4">J</span><span class="ltr purple" style="--i:5">e</span><span class="ltr purple" style="--i:6">u</span><span class="ltr purple" style="--i:7">x</span></h1>
       <p>Choisis un jeu, tape dessus, et c'est parti. Simple, rapide, fun !</p>
       <div class="chips">
-        <span class="chip"><span class="dot" style="background:var(--pink)"></span>10 jeux</span>
+        <span class="chip"><span class="dot" style="background:var(--pink)"></span>11 jeux</span>
         <span class="chip"><span class="dot" style="background:var(--yellow)"></span>Parties rapides</span>
         <span class="chip"><span class="dot" style="background:var(--green)"></span><span id="played-chip">0 partie jouée</span></span>
         <button class="haptic-btn" type="button" aria-pressed="true"><span class="btn-ic" data-icon="vibrate"></span><span class="haptic-label">Vibrations : activées</span><span class="dot"></span></button>
@@ -676,8 +773,8 @@ function iosTick(){
   }
   iosSwitch.click();
 }
-function buzz(kind){
-  playSound(kind);
+function buzz(kind, silent){
+  if(!silent) playSound(kind);
   if(!hapticsOn) return;
   var pattern = typeof kind === "string" ? (HAPTIC[kind] || HAPTIC.tap)
               : Array.isArray(kind) ? kind : [kind || 35];
@@ -752,7 +849,13 @@ var ICONS = {
   circleShape: svgIcon('<circle cx="32" cy="32" r="22" fill="#fffdf7"/>'),
   squareShape: svgIcon('<rect x="12" y="12" width="40" height="40" rx="8" fill="#fffdf7"/>'),
   triangleShape: svgIcon('<path d="M32 10L56 52H8z" fill="#fffdf7"/>'),
-  diamondShape: svgIcon('<path d="M32 6l22 26-22 26L10 32z" fill="#fffdf7"/>')
+  diamondShape: svgIcon('<path d="M32 6l22 26-22 26L10 32z" fill="#fffdf7"/>'),
+  ear: svgIcon('<g transform="translate(-5 1)"><path d="M44 8c9 4 13 13 11 23-1.5 8-7 12-11 17-3.4 4.3-5 9-11 9-6.5 0-11-5-11-11.5 0-4.5 2.5-7 2.5-11.5C24.5 29 21 26 21 20 21 11 31 4 44 8z" fill="#ffc8a2"/><path d="M40 16c5 2 7 7 6 12-1 5-5 7-7 11-1.6 3.2-3 5-6 5-3.4 0-5.5-2.6-5.5-6 0-2.8 2-4.5 2-7.5 0-3-2.5-4.5-2.5-8 0-5 6-8.5 13-6.5z" fill="#ff8fab"/><path d="M36 24c2.5 1 3.5 3.5 3 6-.5 2.5-2.5 3.5-3.5 6" stroke-width="3.5"/></g><path d="M50 21c3.2 3.8 3.2 9.2 0 13M56.5 15c5.6 6.6 5.6 16.4 0 23" stroke="#6d28d9" stroke-width="4.5"/>'),
+  headphones: svgIcon('<path d="M12 42v-8a20 20 0 0140 0v8" stroke-width="5"/><rect x="7" y="38" width="13" height="19" rx="6" fill="#7bdff2"/><rect x="44" y="38" width="13" height="19" rx="6" fill="#ff8fab"/><path d="M50 57c-4 3-10 4-16 3" stroke-width="4"/>'),
+  check: svgIcon('<path d="M12 34l14 14L54 16" stroke-width="8"/>'),
+  cross: svgIcon('<path d="M16 16l32 32M48 16L16 48" stroke-width="8"/>'),
+  replay: svgIcon('<path d="M52 32a20 20 0 11-6-14" stroke-width="5.5"/><path d="M54 6v14H40" stroke-width="5.5"/>'),
+  stop: svgIcon('<rect x="15" y="15" width="34" height="34" rx="8" fill="#ff6b6b"/>')
 };
 function icon(name){ return ICONS[name] || ""; }
 $$("[data-icon]").forEach(function(el){ el.innerHTML = icon(el.dataset.icon); });
@@ -840,7 +943,7 @@ document.addEventListener("pointerdown", function(e){
   ensureAudio();
   if(!e.target.closest) return;
   var el = e.target.closest("button, input");
-  if(el && !el.disabled && !el.classList.contains("haptic-btn")) buzz("tap");
+  if(el && !el.disabled && !el.classList.contains("haptic-btn")) buzz("tap", el.classList.contains("ear-quiet"));
   if(e.target.closest("button")) burst(e.clientX, e.clientY, 16);
 });
 /* victoire : confettis + explosion + carte qui gigote */
@@ -890,7 +993,11 @@ function countPlayed(){
 var timers = [];
 function every(ms, fn){ var id = setInterval(fn, ms); timers.push(id); return id; }
 function later(ms, fn){ var id = setTimeout(fn, ms); timers.push(id); return id; }
-function clearTimers(){ timers.forEach(function(id){ clearInterval(id); clearTimeout(id); }); timers = []; }
+var stopCurrentEarTone = null;
+function clearTimers(){
+  timers.forEach(function(id){ clearInterval(id); clearTimeout(id); }); timers = [];
+  if(stopCurrentEarTone){ stopCurrentEarTone(); stopCurrentEarTone = null; }
+}
 
 var GAMES = [
   { id:"memory",  ico:"cards",    title:"Memory",                 desc:"Retrouve les paires de cartes cachées.",        color:"var(--pink)" },
@@ -902,7 +1009,8 @@ var GAMES = [
   { id:"quiz",    ico:"gamepad",  title:"Quiz gaming",            desc:"8 questions sur les jeux vidéo.",               color:"var(--sky)" },
   { id:"coin",    ico:"coin",     title:"Pile ou face",           desc:"Devine de quel côté la pièce va tomber.",       color:"var(--peach)" },
   { id:"simon",   ico:"simon",    title:"Simon des couleurs",     desc:"Répète la suite de couleurs et de sons.",       color:"var(--mint)" },
-  { id:"calc",    ico:"calc",     title:"Calcul éclair",          desc:"Un max de calculs justes en 30 secondes.",      color:"var(--orange)" }
+  { id:"calc",    ico:"calc",     title:"Calcul éclair",          desc:"Un max de calculs justes en 30 secondes.",      color:"var(--orange)" },
+  { id:"ears",    ico:"ear",      title:"Âge de tes oreilles",    desc:"Écoute des sons de plus en plus aigus et découvre l'âge estimé de tes oreilles !", color:"var(--rose)" }
 ];
 
 /* accueil */
@@ -914,7 +1022,7 @@ GAMES.forEach(function(g, i){
   b.style.setProperty("--d", (i*0.08) + "s");
   b.innerHTML = '<span class="rec" data-rec="'+g.id+'"></span>' +
     '<span class="ico" aria-hidden="true">'+icon(g.ico)+'</span>' +
-    '<h2>'+g.title+'</h2><p>'+g.desc+'</p>';
+    '<span class="tile-text"><h2>'+g.title+'</h2><p>'+g.desc+'</p></span>';
   b.addEventListener("click", function(e){
     buzz("select");
     burst(e.clientX, e.clientY, 24);
@@ -1703,6 +1811,229 @@ function initCalc(card, g){
 }
 
 
+/* ============ 11. ÂGE DE TES OREILLES ============ */
+function initEars(card, g){
+  var FREQS = [8000, 10000, 12000, 14000, 16000, 17000, 18000, 19000, 20000];
+  var step = 0, heard = [], playing = false, answering = false, running = false;
+  var osc = null, toneTimer = null, pendingTimer = null;
+  card.innerHTML = head(g) +
+    '<div class="scorebar">' + chip("var(--pink)","Son","e-step","0/9") +
+    chip("var(--blue)","Fréquence","e-freq","—") +
+    chip("var(--green)","Entendus","e-heard","0") + '</div>' +
+    '<div class="ear-warning"><span class="warn-ico" aria-hidden="true">'+icon("headphones")+'</span>' +
+    '<span>Avant de commencer : mets le volume de ton appareil <b>BAS</b>, mets un casque si tu peux, ' +
+    'et va dans un endroit calme. Le son du test est volontairement faible : ne monte pas le volume pendant le test. ' +
+    'Si un son te gêne, appuie sur Arrêter.</span></div>' +
+    '<div class="ear-stage" id="e-stage" aria-hidden="true">' +
+      '<span class="ear-ring"></span><span class="ear-ring"></span><span class="ear-ring"></span>' +
+      '<span class="ear-big">'+icon("ear")+'</span>' +
+      '<span class="ear-bars"><i></i><i></i><i></i><i></i><i></i></span>' +
+    '</div>' +
+    '<div class="timer-bar"><div class="timer-fill" id="e-fill" style="width:0%"></div></div>' +
+    '<div class="ear-ladder" id="e-ladder" aria-hidden="true">' +
+      FREQS.map(function(f){ return '<span data-freq="'+f+'">'+(f/1000)+' kHz</span>'; }).join("") +
+    '</div>' +
+    '<p class="status" id="e-status">On va jouer 9 sons, de plus en plus aigus. À chaque son, dis si tu l\'entends.</p>' +
+    '<div class="ear-answers" id="e-answers" hidden>' +
+      '<button class="ear-btn yes ear-quiet" id="e-yes" type="button" disabled>'+icon("check")+'J\'entends</button>' +
+      '<button class="ear-btn no ear-quiet" id="e-no" type="button" disabled>'+icon("cross")+'Je n\'entends pas</button>' +
+    '</div>' +
+    '<div class="btn-row" id="e-controls" hidden>' +
+      '<button class="back-btn ear-quiet" id="e-replay" type="button" disabled><span class="btn-ic">'+icon("replay")+'</span>Réécouter</button>' +
+      '<button class="back-btn ear-stop ear-quiet" id="e-stop" type="button"><span class="btn-ic">'+icon("stop")+'</span>Arrêter le test</button>' +
+    '</div>' +
+    '<div id="e-result"></div>' +
+    '<div class="center" style="margin-top:16px"><button class="big-btn ear-quiet" id="e-start" type="button">' +
+      '<span class="btn-ic">'+icon("play")+'</span>Commencer le test</button></div>';
+  function fmtHz(f){ return f.toLocaleString("fr-FR") + " Hz"; }
+  function setStatus(txt){ var el = $("#e-status"); if(el) el.textContent = txt; }
+  function updateBar(){
+    $("#e-step").textContent = Math.min(step + (running ? 1 : 0), FREQS.length) + "/" + FREQS.length;
+    $("#e-freq").textContent = running && step < FREQS.length ? fmtHz(FREQS[step]) : "—";
+    $("#e-heard").textContent = heard.filter(Boolean).length;
+    $("#e-fill").style.width = (heard.length / FREQS.length * 100) + "%";
+    $$("#e-ladder span").forEach(function(s, i){
+      s.classList.toggle("now", running && i === step && heard[i] === undefined);
+      s.classList.toggle("yes", heard[i] === true);
+      s.classList.toggle("no", heard[i] === false);
+    });
+  }
+  function stopAudio(){
+    if(toneTimer){ clearTimeout(toneTimer); toneTimer = null; }
+    if(pendingTimer){ clearTimeout(pendingTimer); pendingTimer = null; }
+    if(osc){
+      try{
+        var ac = osc.context, gn = osc._gain;
+        if(gn){ gn.gain.cancelScheduledValues(ac.currentTime); gn.gain.setTargetAtTime(0.0001, ac.currentTime, 0.03); }
+        osc.stop(ac.currentTime + 0.15);
+      }catch(e){}
+      osc = null;
+    }
+    playing = false;
+    var stage = $("#e-stage"); if(stage) stage.classList.remove("playing");
+  }
+  stopCurrentEarTone = function(){
+    var wasRunning = running;
+    running = false; answering = false; stopAudio();
+    if(wasRunning && $("#e-answers")){
+      step = 0; heard = [];
+      $("#e-answers").hidden = true; $("#e-controls").hidden = true;
+      var startBtn = $("#e-start");
+      if(startBtn){
+        startBtn.innerHTML = '<span class="btn-ic">' + icon("play") + '</span>Recommencer le test';
+        startBtn.parentElement.hidden = false;
+      }
+      setStatus("Test arrêté. Tu peux recommencer quand tu veux.");
+      updateBar();
+    }
+  };
+  function setAnswersEnabled(on){
+    $("#e-yes").disabled = !on;
+    $("#e-no").disabled = !on;
+    $("#e-replay").disabled = !on;
+  }
+  function playTone(){
+    if(!running || step >= FREQS.length) return;
+    if(!soundOn){
+      running = false; answering = false;
+      $("#e-answers").hidden = true; $("#e-controls").hidden = true;
+      $("#e-start").parentElement.hidden = false;
+      setStatus("Le son est désactivé : active le bouton Son en haut, puis recommence le test.");
+      buzz("bad", true); updateBar(); return;
+    }
+    var ac = ensureAudio();
+    if(!ac){ setStatus("Ton navigateur ne peut pas jouer ce son. Essaie avec un autre navigateur."); running = false; return; }
+    stopAudio();
+    var freq = FREQS[step];
+    var o = ac.createOscillator(), gn = ac.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    /* volume volontairement faible et fixe, fondu doux au début et à la fin */
+    var t = ac.currentTime;
+    gn.gain.setValueAtTime(0.0001, t);
+    gn.gain.exponentialRampToValueAtTime(0.075, t + 0.09);
+    gn.gain.setValueAtTime(0.075, t + 1.3);
+    gn.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+    o.connect(gn); gn.connect(ac.destination);
+    o._gain = gn; osc = o;
+    o.onended = function(){ if(osc === o) osc = null; };
+    o.start(t); o.stop(t + 1.65);
+    playing = true; answering = false;
+    setAnswersEnabled(false);
+    $("#e-stage").classList.add("playing");
+    setStatus("Écoute bien…");
+    updateBar();
+    toneTimer = setTimeout(function(){
+      toneTimer = null; playing = false;
+      $("#e-stage").classList.remove("playing");
+      if(!running) return;
+      answering = true; setAnswersEnabled(true);
+      setStatus("Tu as entendu ce son ?");
+      buzz("tick", true);
+    }, 1700);
+  }
+  function resultFor(highest){
+    if(highest >= 20000) return ["Moins de 12 ans", "Oreilles de super-héros !",
+      "Tu as entendu le son le plus aigu du test (" + fmtHz(highest) + "). Presque seuls les enfants l'entendent !"];
+    if(highest >= 19000) return ["12 à 16 ans", "Oreilles de collégien !",
+      "Tu as entendu jusqu'à " + fmtHz(highest) + ", un son super aigu que beaucoup d'adultes n'entendent plus."];
+    if(highest >= 18000) return ["16 à 20 ans", "Oreilles toutes jeunes !",
+      "Tu as entendu jusqu'à " + fmtHz(highest) + ". Tes oreilles sont encore très jeunes."];
+    if(highest >= 17000) return ["20 à 24 ans", "Oreilles de jeune adulte !",
+      "Tu as entendu jusqu'à " + fmtHz(highest) + ", comme un jeune adulte."];
+    if(highest >= 16000) return ["24 à 30 ans", "Oreilles d'adulte en forme !",
+      "Tu as entendu jusqu'à " + fmtHz(highest) + ". C'est le niveau d'un adulte d'environ 24 à 30 ans."];
+    if(highest >= 14000) return ["30 à 40 ans", "Oreilles d'adulte !",
+      "Tu as entendu jusqu'à " + fmtHz(highest) + ". Les sons encore plus aigus sont les premiers à disparaître avec l'âge."];
+    if(highest >= 12000) return ["40 à 45 ans", "Oreilles bien adultes !",
+      "Tu as entendu jusqu'à " + fmtHz(highest) + ". Au-delà, les sons deviennent très difficiles à capter."];
+    if(highest >= 10000) return ["45 à 55 ans", "Oreilles expérimentées !",
+      "Tu as entendu jusqu'à " + fmtHz(highest) + ". Les sons très aigus, eux, t'ont échappé."];
+    if(highest >= 8000) return ["55 à 60 ans", "Oreilles de sage !",
+      "Tu as entendu le premier son (" + fmtHz(highest) + "), mais pas les plus aigus."];
+    return ["Résultat bizarre !", "On n'a rien entendu…",
+      "Tu n'as entendu aucun son, même le moins aigu. C'est peut-être le volume trop bas, le haut-parleur de l'appareil ou le bruit autour de toi. Refais le test au calme avec un casque, sans monter le volume fort."];
+  }
+  function finish(){
+    running = false; answering = false; stopAudio();
+    $("#e-answers").hidden = true; $("#e-controls").hidden = true;
+    var highest = 0;
+    heard.forEach(function(ok, i){ if(ok) highest = FREQS[i]; });
+    var r = resultFor(highest);
+    setStatus(highest ? "Test terminé ! Voici l'âge estimé de tes oreilles :" : "Test terminé !");
+    $("#e-result").innerHTML =
+      '<div class="ear-result"><div class="ear-age">' + r[0] + '</div>' +
+      '<h3>' + r[1] + '</h3><p>' + r[2] + '</p>' +
+      '<p class="ear-explain"><b>Comment ça marche ?</b> En grandissant, on entend de moins en moins ' +
+      'les sons très aigus. Le son le plus aigu que tu entends donne donc une idée de l\'âge de tes oreilles. ' +
+      'Mais le casque, le volume et le bruit autour de toi changent le résultat : c\'est un jeu, pas un test médical. ' +
+      'Si tu t\'inquiètes pour ton audition, parles-en à un médecin.</p></div>';
+    var startBtn = $("#e-start");
+    startBtn.innerHTML = '<span class="btn-ic">' + icon("replay") + '</span>Refaire le test';
+    startBtn.parentElement.hidden = false;
+    updateBar();
+    countPlayed();
+    if(highest){
+      celebrate(highest >= 16000);
+      buzz(highest >= 16000 ? "bigWin" : "win");
+      if(!records.earsBest || highest > records.earsBest){
+        records.earsBest = highest; setRecord("ears", (highest/1000) + " kHz");
+      }
+    } else {
+      buzz("draw");
+    }
+  }
+  function answer(yes, e){
+    if(!running || playing || !answering) return;
+    answering = false; setAnswersEnabled(false);
+    heard[step] = yes;
+    buzz(yes ? "good" : "miss", true);
+    if(e) burst(e.clientX, e.clientY, yes ? 18 : 8);
+    step++;
+    updateBar();
+    if(step >= FREQS.length){ finish(); return; }
+    setStatus(yes ? "Bien ! Son suivant, encore plus aigu…" : "Pas grave ! Son suivant, encore plus aigu…");
+    pendingTimer = setTimeout(function(){ pendingTimer = null; playTone(); }, 750);
+  }
+  function start(){
+    stopAudio();
+    step = 0; heard = []; answering = false;
+    $("#e-result").innerHTML = "";
+    if(!soundOn){
+      setStatus("Le son est désactivé : active le bouton Son en haut, puis appuie sur Commencer.");
+      buzz("bad", true); updateBar(); return;
+    }
+    running = true;
+    $("#e-start").parentElement.hidden = true;
+    $("#e-answers").hidden = false;
+    $("#e-controls").hidden = false;
+    setAnswersEnabled(false);
+    setStatus("Prépare-toi, le premier son arrive…");
+    buzz("go", true);
+    updateBar();
+    pendingTimer = setTimeout(function(){ pendingTimer = null; playTone(); }, 700);
+  }
+  $("#e-start").addEventListener("click", start);
+  $("#e-yes").addEventListener("click", function(e){ answer(true, e); });
+  $("#e-no").addEventListener("click", function(e){ answer(false, e); });
+  $("#e-replay").addEventListener("click", function(){
+    if(!running || playing || !answering) return;
+    buzz("tick", true); playTone();
+  });
+  $("#e-stop").addEventListener("click", function(){
+    running = false; answering = false; stopAudio();
+    step = 0; heard = [];
+    $("#e-answers").hidden = true; $("#e-controls").hidden = true;
+    $("#e-result").innerHTML = "";
+    var startBtn = $("#e-start");
+    startBtn.innerHTML = '<span class="btn-ic">' + icon("play") + '</span>Recommencer le test';
+    startBtn.parentElement.hidden = false;
+    setStatus("Test arrêté. Tu peux recommencer quand tu veux.");
+    buzz("miss", true);
+    updateBar();
+  });
+  updateBar();
+}
+
 /* ============ sons synthétisés (WebAudio, volume doux) ============ */
 var soundOn = true, audioCtx = null, masterGain = null;
 var lastSoundAt = {}, tapCounter = 0;
@@ -1830,6 +2161,7 @@ $$(".sound-btn").forEach(function(b){
     soundOn = !soundOn;
     updateSoundBtns();
     if(soundOn){ ensureAudio(); playSound("good"); }
+    else if(stopCurrentEarTone){ stopCurrentEarTone(); }
   });
 });
 updateSoundBtns();
@@ -1873,7 +2205,7 @@ updateSoundBtns();
 var INIT = {
   memory: initMemory, pfc: initPfc, reflex: initReflex, target: initTarget,
   wheel: initWheel, number: initNumber, quiz: initQuiz, coin: initCoin,
-  simon: initSimon, calc: initCalc
+  simon: initSimon, calc: initCalc, ears: initEars
 };
 </script>
 </body>
