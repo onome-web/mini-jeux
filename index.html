@@ -5,6 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
+<script>
+/* Détection automatique d'appareil peu puissant (aucun bouton) :
+   animations complètes par défaut ; mode réduit seulement si
+   l'appareil est faible (peu de mémoire/cœurs, économie de données,
+   ou fluidité réelle insuffisante mesurée au démarrage). */
+(function(){
+  var weak = false;
+  try{
+    var nav = navigator, cores = nav.hardwareConcurrency || 0, mem = nav.deviceMemory || 0;
+    var conn = nav.connection || {};
+    if(conn.saveData || /^(slow-)?2g$/.test(conn.effectiveType || "")) weak = true;
+    if(mem && mem <= 2) weak = true;
+    if(cores && cores <= 2) weak = true;
+    if(cores && cores <= 4 && mem && mem <= 4) weak = true;
+  }catch(e){}
+  function setWeak(){
+    weak = true;
+    document.documentElement.classList.add("weak-device");
+  }
+  if(weak) setWeak();
+  window.__isWeakDevice = function(){ return weak; };
+  /* Filet de sécurité : si l'appareil rame vraiment avec les
+     animations complètes, on bascule en mode réduit tout seul. */
+  if(!weak && window.requestAnimationFrame){
+    window.addEventListener("load", function(){
+      setTimeout(function(){
+        if(weak || document.hidden) return;
+        var frames = 0, slow = 0, last = 0, start = 0;
+        function tick(t){
+          if(document.hidden) return;
+          if(!start){ start = t; last = t; requestAnimationFrame(tick); return; }
+          var dt = t - last; last = t;
+          if(dt > 0 && dt < 250){ frames++; if(dt > 50) slow++; }
+          if(t - start < 1800){ requestAnimationFrame(tick); return; }
+          if(frames >= 20 && slow / frames > 0.35) setWeak();
+        }
+        requestAnimationFrame(tick);
+      }, 600);
+    });
+  }
+})();
+</script>
 <title>Mini Jeux</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -803,57 +845,243 @@ input{-webkit-user-select:text; user-select:text}
   .popup{padding-top:18px; padding-bottom:18px}
   .popup .icons svg{width:42px; height:42px}
 }
-/* ===== MODE LÉGER PAR DÉFAUT (aucun bouton) =====
-   Fond et décor fixes, aucune animation en boucle au repos :
-   seules les entrées et les retours de jeu (victoire, erreur,
-   pièce, roue, réflexes, oreilles en écoute…) restent animés. */
-body{animation:none; background-size:auto}
-body::before{animation:none; opacity:.35}
-body::after{animation:none; inset:0; opacity:.45}
-.shape{animation:none; will-change:auto; opacity:.55}
-.hero h1 .ltr,.popup h2 .ltr{animation:none}
-.hero p{animation:fadeup .5s .15s both}
-.chips{animation:fadeup .5s .25s both}
-.chips .chip,.chip .dot,.scorebar .chip{animation:none}
-.scorebar .chip{animation:chippop .4s cubic-bezier(.18,1.8,.36,1) backwards}
-.random-btn,.big-btn:not(:disabled),.back-btn,.haptic-btn,.sound-btn{animation:none}
-.random-btn .btn-ic svg,.sound-btn .btn-ic svg,.haptic-btn .btn-ic svg{animation:none}
-.tile::after,.random-btn::after,.big-btn::after{display:none}
-.tile::before{animation:none}
-.tile{animation:tilein .55s cubic-bezier(.18,1.55,.36,1) backwards; animation-delay:var(--d,0s);
+/* ===== MODE RÉDUIT : APPAREIL FAIBLE UNIQUEMENT (aucun bouton) =====
+   Par défaut, animations complètes comme avant. Ces règles ne
+   s'appliquent que si la détection automatique (dans le <head>)
+   a marqué l'appareil comme peu puissant : fond et décor fixes,
+   aucune animation en boucle au repos, seules les entrées et les
+   retours de jeu (victoire, erreur, pièce, roue, réflexes,
+   oreilles en écoute…) restent animés. */
+html.weak-device body{animation:none; background-size:auto}
+html.weak-device body::before{animation:none; opacity:.35}
+html.weak-device body::after{animation:none; inset:0; opacity:.45}
+html.weak-device .shape{animation:none; will-change:auto; opacity:.55}
+html.weak-device .hero h1 .ltr,html.weak-device .popup h2 .ltr{animation:none}
+html.weak-device .hero p{animation:fadeup .5s .15s both}
+html.weak-device .chips{animation:fadeup .5s .25s both}
+html.weak-device .chips .chip,html.weak-device .chip .dot,html.weak-device .scorebar .chip{animation:none}
+html.weak-device .scorebar .chip{animation:chippop .4s cubic-bezier(.18,1.8,.36,1) backwards}
+html.weak-device .random-btn,html.weak-device .big-btn:not(:disabled),html.weak-device .back-btn,html.weak-device .haptic-btn,html.weak-device .sound-btn{animation:none}
+html.weak-device .random-btn .btn-ic svg,html.weak-device .sound-btn .btn-ic svg,html.weak-device .haptic-btn .btn-ic svg{animation:none}
+html.weak-device .tile::after,html.weak-device .random-btn::after,html.weak-device .big-btn::after{display:none}
+html.weak-device .tile::before{animation:none}
+html.weak-device .tile{animation:tilein .55s cubic-bezier(.18,1.55,.36,1) backwards; animation-delay:var(--d,0s);
   will-change:auto; transition:transform .15s, box-shadow .15s}
-.tile:hover{transform:translateY(-4px) rotate(-.6deg)}
-.tile:active{transform:translate(2px,2px) scale(.98)}
-.tile .ico svg,.game-head .ico svg,.popup .icons svg{animation:none; filter:none}
-.tile h2,.game-head h2,footer .fshape{animation:none}
-.game-card{animation:none}
-.game-card.win{animation:winparty 1.15s ease-in-out}
-.popup{animation:popupin .55s cubic-bezier(.18,1.65,.36,1) backwards}
-.popup .icons span{animation:none}
-.overlay{backdrop-filter:none; -webkit-backdrop-filter:none}
-.mem-card.done .mem-front{animation:none}
-.pfc-hand{animation:none}
-.pfc-hand.winner{animation:winnerjump .8s cubic-bezier(.18,1.8,.36,1)}
-.pfc-hand.loser{animation:losersink .8s ease forwards}
-.pfc-arena .vs{animation:none}
-.choice-btn{animation:chippop .45s cubic-bezier(.18,1.8,.36,1) backwards; animation-delay:var(--d,0s)}
-.choice-btn:hover svg,.choice-btn:active svg{animation:none}
-.reflex-zone svg{animation:none}
-.target-arena,.timer-fill{animation:none}
-.target::after{animation:none}
-.wheel-wrap{animation:none}
-.wheel-hub svg{animation:none}
-.wheel.spinning ~ .wheel-hub svg{animation:spinSlow 1s linear infinite}
-.coin{animation:none}
-.coin.flipping{animation:coinflip 1s cubic-bezier(.3,.7,.4,1)}
-.coin-scene::after{animation:none; filter:none}
-.simon-pad{animation:chippop .45s cubic-bezier(.18,1.8,.36,1) backwards; animation-delay:var(--d,0s)}
-.simon-pad.lit{animation:padlit .45s cubic-bezier(.18,1.9,.36,1)}
-.ear-warning,.ear-warning .warn-ico svg,.ear-big{animation:none}
-.ear-stage.playing .ear-big{animation:earpulse .45s ease-in-out infinite alternate}
-.ear-bars i{animation:none}
-.ear-stage.playing .ear-bars i{animation:barbounce .34s ease-in-out infinite alternate}
-.ear-btn:not(:disabled){animation:chippop .45s cubic-bezier(.18,1.8,.36,1) backwards}
+html.weak-device .tile:hover{transform:translateY(-4px) rotate(-.6deg)}
+html.weak-device .tile:active{transform:translate(2px,2px) scale(.98)}
+html.weak-device .tile .ico svg,html.weak-device .game-head .ico svg,html.weak-device .popup .icons svg{animation:none; filter:none}
+html.weak-device .tile h2,html.weak-device .game-head h2,html.weak-device footer .fshape{animation:none}
+html.weak-device .game-card{animation:none}
+html.weak-device .game-card.win{animation:winparty 1.15s ease-in-out}
+html.weak-device .popup{animation:popupin .55s cubic-bezier(.18,1.65,.36,1) backwards}
+html.weak-device .popup .icons span{animation:none}
+html.weak-device .overlay{backdrop-filter:none; -webkit-backdrop-filter:none}
+html.weak-device .mem-card.done .mem-front{animation:none}
+html.weak-device .pfc-hand{animation:none}
+html.weak-device .pfc-hand.winner{animation:winnerjump .8s cubic-bezier(.18,1.8,.36,1)}
+html.weak-device .pfc-hand.loser{animation:losersink .8s ease forwards}
+html.weak-device .pfc-arena .vs{animation:none}
+html.weak-device .choice-btn{animation:chippop .45s cubic-bezier(.18,1.8,.36,1) backwards; animation-delay:var(--d,0s)}
+html.weak-device .choice-btn:hover svg,html.weak-device .choice-btn:active svg{animation:none}
+html.weak-device .reflex-zone svg{animation:none}
+html.weak-device .target-arena,html.weak-device .timer-fill{animation:none}
+html.weak-device .target::after{animation:none}
+html.weak-device .wheel-wrap{animation:none}
+html.weak-device .wheel-hub svg{animation:none}
+html.weak-device .wheel.spinning ~ .wheel-hub svg{animation:spinSlow 1s linear infinite}
+html.weak-device .coin{animation:none}
+html.weak-device .coin.flipping{animation:coinflip 1s cubic-bezier(.3,.7,.4,1)}
+html.weak-device .coin-scene::after{animation:none; filter:none}
+html.weak-device .simon-pad{animation:chippop .45s cubic-bezier(.18,1.8,.36,1) backwards; animation-delay:var(--d,0s)}
+html.weak-device .simon-pad.lit{animation:padlit .45s cubic-bezier(.18,1.9,.36,1)}
+html.weak-device .ear-warning,html.weak-device .ear-warning .warn-ico svg,html.weak-device .ear-big{animation:none}
+html.weak-device .ear-stage.playing .ear-big{animation:earpulse .45s ease-in-out infinite alternate}
+html.weak-device .ear-bars i{animation:none}
+html.weak-device .ear-stage.playing .ear-bars i{animation:barbounce .34s ease-in-out infinite alternate}
+html.weak-device .ear-btn:not(:disabled){animation:chippop .45s cubic-bezier(.18,1.8,.36,1) backwards}
+/* ===== OPTIMISÉ TÉLÉPHONE + PC (tous écrans) =====
+   Téléphone portrait déjà adapté plus haut ; ici : zones sûres partout
+   (encoche en paysage comprise), tablette, grand écran PC qui profite
+   vraiment de la place, survol réservé à la souris, clavier visible. */
+body{min-height:100vh; min-height:100dvh}
+.wrap{
+  width:100%;
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+}
+.game-screen,.game-card,.tile,.chip,.haptic-btn,.sound-btn{min-width:0}
+.chip,.haptic-label,.sound-label{overflow-wrap:break-word}
+footer{flex-wrap:wrap; padding-left:8px; padding-right:8px}
+#confetti{width:100%; height:100%}
+/* pop-up bienvenue : jamais coupée, quel que soit l'écran */
+.overlay{
+  padding-left:max(20px, env(safe-area-inset-left,0px));
+  padding-right:max(20px, env(safe-area-inset-right,0px));
+  padding-top:max(20px, env(safe-area-inset-top,0px));
+  padding-bottom:calc(20px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+}
+.popup{
+  max-height:calc(100vh - 40px);
+  max-height:calc(100dvh - 40px - max(env(safe-area-inset-top,0px),0px) - max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+}
+/* navigation au clavier sur PC : focus bien visible */
+button:focus-visible,input:focus-visible{outline:4px solid var(--purple); outline-offset:3px}
+/* survol seulement avec une vraie souris (pas d'état collé au tactile) */
+@media(hover:hover) and (pointer:fine){
+  .tile:hover:not(:active){transform:translateY(-6px) rotate(-.6deg); box-shadow:9px 9px 0 var(--ink)}
+  .tile:hover .ico{transform:translateY(-3px) scale(1.06)}
+  .random-btn:hover:not(:active),.big-btn:not(:disabled):hover:not(:active){transform:translateY(-3px); box-shadow:7px 8px 0 var(--ink)}
+  .random-btn:hover:not(:active){box-shadow:7px 8px 0 rgba(36,29,58,.35)}
+  .back-btn:hover:not(:active),.haptic-btn:hover:not(:active),.sound-btn:hover:not(:active){transform:translateY(-2px); box-shadow:6px 6px 0 var(--ink)}
+  .choice-btn:hover:not(:active),.calc-btn:hover:not(:active),.quiz-btn:not(:disabled):hover:not(:active),.ear-btn:not(:disabled):hover:not(:active){
+    transform:translateY(-3px); box-shadow:7px 8px 0 var(--ink)}
+  .simon-pad:hover{opacity:.78}
+  .simon-pad.lit:hover{opacity:1}
+}
+@media(hover:none){
+  .tile:hover,.mem-card:hover{transform:none}
+}
+/* très petit téléphone */
+@media(max-width:360px){
+  .hero h1{font-size:46px}
+  .chip{font-size:13.5px}
+  .chips .haptic-btn,.chips .sound-btn{font-size:14px}
+  .tile h2{font-size:18px}
+  .ear-btn{font-size:16.5px}
+  .popup h2{font-size:34px}
+  .popup .icons svg{width:46px; height:46px}
+}
+/* tablette / petit PC : 3 colonnes dès 641px, jeux plus aérés */
+@media(min-width:641px) and (min-height:501px){
+  .wrap{padding-top:28px; padding-left:max(24px, env(safe-area-inset-left,0px)); padding-right:max(24px, env(safe-area-inset-right,0px))}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px}
+  .tile:last-child{grid-column:span 2}
+  .game-card{padding:26px 28px 30px}
+  .mem-grid{max-width:500px}
+  .wheel-wrap{width:min(360px,84vw)}
+  .simon-grid{max-width:400px}
+  .quiz-choices{max-width:560px}
+  .target-arena{height:400px}
+  .reflex-zone{min-height:340px}
+}
+/* PC : on profite du grand écran, accueil et jeux en grand */
+@media(min-width:1024px) and (min-height:501px){
+  .wrap{max-width:1240px; padding-top:34px; padding-left:28px; padding-right:28px}
+  .hero{padding-top:18px}
+  .hero h1{font-size:98px}
+  .hero p{font-size:21px; max-width:620px}
+  .chip{font-size:15px; padding:8px 16px}
+  .chips .haptic-btn,.chips .sound-btn{min-height:46px; font-size:15px; padding:8px 16px}
+  .random-btn{font-size:20px; min-height:62px; padding:16px 38px; margin:24px auto 32px}
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr)); gap:22px}
+  .tile{min-height:200px; padding:22px 20px 18px; border-radius:26px}
+  .tile .ico svg{width:64px; height:64px}
+  .tile h2{font-size:23px}
+  .tile p{font-size:15.5px}
+  .tile:last-child{grid-column:span 5; min-height:152px}
+  .game-top{max-width:980px; margin:0 auto}
+  .back-btn,.game-top .haptic-btn,.game-top .sound-btn{min-height:54px; font-size:16px}
+  .game-card{max-width:980px; margin:18px auto 0; padding:32px 38px 36px; border-radius:32px}
+  .game-head .ico svg{width:78px; height:78px}
+  .game-head h2{font-size:50px}
+  .game-head p{font-size:17.5px}
+  .status{font-size:24px}
+  .big-btn{min-height:60px; font-size:19px; padding:14px 34px}
+  .mem-grid{max-width:540px; gap:12px}
+  .pfc-hand svg{width:128px; height:128px}
+  .choice-btn{min-width:132px; min-height:128px; font-size:17px}
+  .choice-btn svg{width:58px; height:58px}
+  .reflex-zone{min-height:390px; font-size:34px}
+  .target-arena{height:450px; max-width:860px; margin:0 auto}
+  .timer-bar{max-width:560px}
+  .wheel-wrap{width:400px}
+  .wheel .seg svg{width:40px; height:40px}
+  .wheel-hub{width:88px; height:88px}
+  .wheel-hub svg{width:52px; height:52px}
+  .num-input{width:180px; min-height:64px}
+  .calc-q{font-size:72px}
+  .calc-choices{max-width:460px}
+  .calc-btn{min-height:82px; font-size:32px}
+  .quiz-q{font-size:28px}
+  .quiz-choices{max-width:640px}
+  .quiz-btn{min-height:70px; font-size:19px}
+  .coin{width:202px; height:202px}
+  .coin .face-ico svg{width:88px; height:88px}
+  .simon-grid{max-width:430px}
+  .simon-pad svg{width:60px; height:60px}
+  .ear-warning,.ear-result{max-width:780px; margin-left:auto; margin-right:auto}
+  .ear-answers{max-width:600px}
+  .popup{max-width:460px; padding:34px 30px 32px}
+}
+/* très grand écran : un peu plus large, sans étirer les jeux */
+@media(min-width:1500px) and (min-height:501px){
+  .wrap{max-width:1340px}
+  .hero h1{font-size:108px}
+  .tile{min-height:212px}
+}
+/* téléphone en paysage : largeur utilisée, hauteur respectée */
+@media(max-height:500px) and (orientation:landscape){
+  .wrap{
+    padding-top:10px;
+    padding-left:max(18px, env(safe-area-inset-left,0px));
+    padding-right:max(18px, env(safe-area-inset-right,0px));
+    padding-bottom:calc(30px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .hero{padding:6px 2px 2px}
+  .hero h1{font-size:48px}
+  .hero p{font-size:16px; margin-top:8px}
+  .chips{margin-top:10px}
+  .random-btn{min-height:52px; font-size:17px; margin:14px auto 18px; padding:11px 26px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+  .tile{min-height:142px; padding:15px 14px 13px}
+  .tile .ico svg{width:46px; height:46px}
+  .tile h2{font-size:19px}
+  .tile p{font-size:13.5px}
+  .tile:last-child{grid-column:span 2; min-height:118px}
+  .game-top{gap:10px}
+  .back-btn,.game-top .haptic-btn,.game-top .sound-btn{min-height:48px; font-size:14.5px; padding:8px 15px}
+  .game-card{margin-top:12px; padding:16px 18px 20px}
+  .game-head{margin-bottom:8px}
+  .game-head .ico svg{width:50px; height:50px}
+  .game-head h2{font-size:33px; margin:4px 0 2px}
+  .game-head p{font-size:15px}
+  .scorebar{margin:8px 0}
+  .status{font-size:19px; min-height:26px; margin:8px 0}
+  .big-btn{min-height:52px; font-size:17px}
+  .mem-grid{max-width:min(400px,80dvh)}
+  .pfc-hand svg{width:84px; height:84px}
+  .choice-btn{min-height:96px}
+  .reflex-zone{min-height:min(300px,62dvh); font-size:25px}
+  .target-arena{height:min(300px,64dvh); min-height:220px}
+  .wheel-wrap{width:min(300px,74dvh,84vw); margin-top:20px}
+  .calc-q{font-size:50px; margin-bottom:10px}
+  .calc-btn{min-height:58px; font-size:25px}
+  .quiz-btn{min-height:54px}
+  .coin{width:142px; height:142px}
+  .coin .face-ico svg{width:62px; height:62px}
+  .simon-grid{max-width:min(340px,76dvh)}
+  .ear-big{width:106px; height:106px}
+  .ear-big svg{width:72px; height:72px}
+  .ear-ring{width:106px; height:106px; top:53px}
+  .ear-btn{min-height:64px}
+  .overlay{
+    padding-top:max(12px, env(safe-area-inset-top,0px));
+    padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    padding-left:max(14px, env(safe-area-inset-left,0px));
+    padding-right:max(14px, env(safe-area-inset-right,0px));
+  }
+  .popup{padding:18px 22px; max-height:calc(100dvh - 24px)}
+  .popup .icons svg{width:42px; height:42px}
+  .popup h2{font-size:34px; margin:8px 0 5px}
+  .popup p{font-size:15.5px; margin-bottom:14px}
+  .popup .big-btn{min-height:54px; width:100%}
+}
+@media(orientation:landscape) and (min-width:760px) and (max-height:500px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tile:last-child{grid-column:span 2}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.15s !important}
   body::before{animation:none}
@@ -1042,7 +1270,8 @@ $$("[data-icon]").forEach(function(el){ el.innerHTML = icon(el.dataset.icon); })
   var types = ["circle","square","triangle","ring","star","plus"];
   var colors = ["#ffd166","#ff8fab","#7bdff2","#95e6a3","#cdb4ff","#ffb26b","#8ef0d2","#a2d2ff"];
   var box = $("#shapes");
-  for(var i=0;i<12;i++){  /* mode léger par défaut : peu de formes de fond */
+  var shapeCount = (window.__isWeakDevice && window.__isWeakDevice()) ? 12 : 24;
+  for(var i=0;i<shapeCount;i++){
     var s = document.createElement("span");
     var type = types[i % types.length], size = 15 + ((i*37) % 54);
     s.className = "shape " + type;
@@ -1064,7 +1293,8 @@ function sizeCanvas(){ cvs.width = window.innerWidth; cvs.height = window.innerH
 window.addEventListener("resize", sizeCanvas); sizeCanvas();
 var CONF_COLORS = ["#ffd166","#ff8fab","#7bdff2","#95e6a3","#cdb4ff","#ffb26b"];
 function confetti(n){
-  n = Math.round((n || 90) * 0.45);  /* mode léger par défaut */
+  n = (n || 90);
+  if(window.__isWeakDevice && window.__isWeakDevice()) n = Math.round(n * 0.45);
   for(var i=0;i<n;i++){
     pieces.push({ x: Math.random()*cvs.width, y: -20 - Math.random()*cvs.height*0.35,
       w: 7+Math.random()*7, h: 9+Math.random()*9, vy: 2.4+Math.random()*3.4,
@@ -1092,7 +1322,8 @@ function confettiTick(){
 }
 /* explosion de petites formes à un endroit de l'écran */
 function burst(x, y, n){
-  n = Math.max(4, Math.round((n || 12) * 0.5));  /* mode léger par défaut */
+  n = (n || 12);
+  if(window.__isWeakDevice && window.__isWeakDevice()) n = Math.max(4, Math.round(n * 0.5));
   for(var i=0;i<n;i++){
     var p = document.createElement("span");
     var size = 7 + Math.random()*8;
@@ -2328,7 +2559,42 @@ $$(".sound-btn").forEach(function(b){
 });
 updateSoundBtns();
 
-/* mode léger par défaut : pas de particules ambiantes en continu */
+/* particules ambiantes qui montent en continu (appareil capable seulement) */
+(function ambientParticles(){
+  if(reducedMotion) return;
+  function spawn(){
+    if(document.hidden) return;
+    if(window.__isWeakDevice && window.__isWeakDevice()){
+      $$(".ambient").forEach(function(el){ el.remove(); });
+      return;
+    }
+    if($$(".ambient").length >= 14) return;
+    var p = document.createElement("span");
+    var size = 8 + Math.random() * 12;
+    p.className = "ambient";
+    p.style.width = size + "px"; p.style.height = size + "px";
+    p.style.left = (Math.random() * 96) + "vw";
+    p.style.top = "104vh";
+    p.style.background = CONF_COLORS[rand(0, CONF_COLORS.length - 1)];
+    var kind = rand(0, 2);
+    if(kind === 0) p.style.borderRadius = "50%";
+    if(kind === 1) p.style.borderRadius = "28%";
+    if(kind === 2) p.style.clipPath = "polygon(50% 0,100% 100%,0 100%)";
+    document.body.appendChild(p);
+    var drift = (Math.random() * 2 - 1) * 90;
+    if(p.animate){
+      p.animate([
+        { transform:"translate(0,0) rotate(0deg)", opacity:0 },
+        { opacity:.85, offset:.12 },
+        { transform:"translate(" + drift + "px,-118vh) rotate(" + rand(160, 420) + "deg)", opacity:0 }
+      ], { duration: 7000 + Math.random() * 5000, easing:"linear" }).onfinish = (function(el){
+        return function(){ el.remove(); };
+      })(p);
+    } else { p.remove(); }
+  }
+  setInterval(spawn, 850);
+  spawn();
+})();
 
 var INIT = {
   memory: initMemory, pfc: initPfc, reflex: initReflex, target: initTarget,
